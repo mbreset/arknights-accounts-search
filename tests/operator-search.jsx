@@ -7,7 +7,7 @@ const ROW_SELECTOR = '.account-number'
 const renderApp = () => <App />
 window.fetch = async input => {
   const url = new URL(input, location.origin)
-  if (url.pathname.endsWith('/data/accounts.json')) return Response.json({version:1,updated_at:null,sprite:null,operator_names:names,accounts:rows})
+  if (url.pathname.endsWith('/data/accounts.json')) return Response.json({version:1,updated_at:null,sprite:null,operator_names:names,five_operator_names:['라플란드'],accounts:rows})
   if (url.pathname.endsWith('/visit')) return new Response(null,{status:204})
   throw new Error('Unexpected test request '+url)
 }
@@ -43,6 +43,27 @@ const mount = async (withPotential = false) => {
   }
 }
 const tests = [
+  ['Five-star display is opt-in; selecting a five-star filters and reveals the second row', async () => {
+    rows[1].five_operators = [{ name:'라플란드', potential:2, sprite_index:null }]
+    await mount()
+    const toggle = document.querySelector('.filter-row .five-star-toggle input')
+    const fiveRow = () => document.querySelector('.account-list [aria-label="5성"]')
+    assert(!toggle.checked && !fiveRow(), 'Five-star row shown by default')
+    await act(() => toggle.click())
+    assert(fiveRow().previousElementSibling.getAttribute('aria-label') === '6성', 'Missing rarity separation')
+    await act(() => toggle.click())
+    await type('라플란드2')
+    assert(!toggle.checked, 'Typing should not reveal five-stars')
+    await key('Enter')
+    assert(toggle.checked && resultIds().join() === '00002' && fiveRow().textContent.includes('라플란드 x2'), 'Search did not reveal matching roster')
+    await act(() => document.querySelector('.account-row').click())
+    assert(document.querySelector('[role="dialog"] [aria-label="5성"]'), 'Missing five-stars in detail')
+    await click('닫기')
+    await act(() => toggle.click())
+    assert(!fiveRow() && resultIds().join() === '00002', 'Hiding changed active search')
+    await click('전체 초기화')
+    assert(!toggle.checked && resultIds().length === 5, 'Reset did not restore defaults')
+  }],
   ['Potential search checkbox is visible immediately and enables per-operator controls', async () => {
     await mount(); await type('토가'); await key('Enter')
     assert(!document.querySelector('.operator-potential-trigger'), 'Potential controls shown by default')

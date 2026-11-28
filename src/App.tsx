@@ -22,7 +22,7 @@ import { addOperatorTerm, matchesOperatorTerms, operatorInputError, operatorSugg
 type PublicOperator = {
   name: string
   potential?: number
-  color: string | null
+  color?: string | null
   sprite_index: number | null
 }
 
@@ -30,6 +30,7 @@ type PublicAccount = {
   account_number: string
   price: number
   operators: PublicOperator[]
+  five_operators?: PublicOperator[]
 }
 
 type Catalog = {
@@ -37,6 +38,8 @@ type Catalog = {
   updated_at: string | null
   sprite: { columns: number; rows: number; version: string } | null
   operator_names: string[]
+  five_operator_names?: string[]
+  five_sprite?: Catalog['sprite']
   accounts: PublicAccount[]
 }
 
@@ -70,8 +73,10 @@ const getVisitorId = () => {
 const idFarmPrice = (price: number) => Math.floor(price / 0.95 / 100) * 100
 const formatPrice = (price: number) => `${price.toLocaleString('ko-KR')}원`
 
-function OperatorPortrait({ operator, sprite }: { operator: PublicOperator; sprite: Catalog['sprite'] }) {
-  if (!sprite || operator.sprite_index == null) return <span className="operator-portrait-fallback">6</span>
+type ChipProps = { operator: PublicOperator; sprite: Catalog['sprite']; rarity?: 5 | 6 }
+
+function OperatorPortrait({ operator, sprite, rarity = 6 }: ChipProps) {
+  if (!sprite || operator.sprite_index == null) return <span className="operator-portrait-fallback">{rarity}</span>
   const column = operator.sprite_index % sprite.columns
   const row = Math.floor(operator.sprite_index / sprite.columns)
   const x = sprite.columns > 1 ? column / (sprite.columns - 1) * 100 : 0
@@ -80,7 +85,7 @@ function OperatorPortrait({ operator, sprite }: { operator: PublicOperator; spri
     <span
       className="operator-portrait"
       style={{
-        backgroundImage: `url(${import.meta.env.BASE_URL}assets/operators.png?v=${encodeURIComponent(sprite.version)})`,
+        backgroundImage: `url(${import.meta.env.BASE_URL}assets/${rarity === 5 ? 'operators-five' : 'operators'}.png?v=${encodeURIComponent(sprite.version)})`,
         backgroundSize: `${sprite.columns * 100}% ${sprite.rows * 100}%`,
         backgroundPosition: `${x}% ${y}%`,
       }}
@@ -89,16 +94,28 @@ function OperatorPortrait({ operator, sprite }: { operator: PublicOperator; spri
   )
 }
 
-function OperatorChip({ operator, sprite }: { operator: PublicOperator; sprite: Catalog['sprite'] }) {
+function OperatorChip({ operator, sprite, rarity }: ChipProps) {
   return (
     <span className="operator-chip" style={operator.color ? { '--operator-color': operator.color } as CSSProperties : undefined}>
-      <OperatorPortrait operator={operator} sprite={sprite} />
+      <OperatorPortrait operator={operator} sprite={sprite} rarity={rarity} />
       <span>{operator.name}{(operator.potential ?? 1) > 1 ? ` x${operator.potential}` : ''}</span>
     </span>
   )
 }
 
-function AccountModal({ account, sprite, onClose }: { account: PublicAccount; sprite: Catalog['sprite']; onClose: () => void }) {
+type RosterProps = { account: PublicAccount; catalog: Catalog; showFive: boolean }
+
+function AccountRoster({ account, catalog, showFive }: RosterProps) {
+  return <>
+    <div className="rarity-row" aria-label="6성">{account.operators.map(op =>
+      <OperatorChip key={op.name} operator={op} sprite={catalog.sprite} />)}</div>
+    {showFive && Boolean(account.five_operators?.length) &&
+      <div className="rarity-row" aria-label="5성">{account.five_operators?.map(op =>
+        <OperatorChip key={op.name} operator={op} rarity={5} sprite={catalog.five_sprite ?? null} />)}</div>}
+  </>
+}
+
+function AccountModal({ account, catalog, showFive, onClose }: RosterProps & { onClose: () => void }) {
   const [copied, setCopied] = useState(false)
   const copyNumber = async () => {
     await navigator.clipboard.writeText(account.account_number)
@@ -126,9 +143,7 @@ function AccountModal({ account, sprite, onClose }: { account: PublicAccount; sp
         </div>
 
         <div className="modal-operators">
-          {account.operators.map((operator, index) => (
-            <OperatorChip key={`${operator.name}-${index}`} operator={operator} sprite={sprite} />
-          ))}
+          <AccountRoster account={account} catalog={catalog} showFive={showFive} />
         </div>
 
         <footer>
@@ -152,6 +167,7 @@ export default function App() {
   const [selectedOperators, setSelectedOperators] = useState<OperatorSearchTerm[]>([])
   const [searchMode, setSearchMode] = useState<SearchMode>('and')
   const [showPotential, setShowPotential] = useState(false)
+  const [showFive, setShowFive] = useState(false)
   const [sort, setSort] = useState<SortMode>('legacy')
   const [direction, setDirection] = useState<'asc' | 'desc'>('desc')
   const [minPrice, setMinPrice] = useState('')
@@ -213,7 +229,7 @@ export default function App() {
     return () => document.removeEventListener('pointerdown', close)
   }, [])
 
-  const operatorNames = useMemo(() => catalog?.operator_names ?? [], [catalog])
+  const operatorNames = useMemo(() => [...(catalog?.operator_names ?? []), ...(catalog?.five_operator_names ?? [])], [catalog])
   const searchInputError = operatorInputError(searchText, operatorNames)
   const autocomplete = useMemo(() => operatorSuggestions(searchText, operatorNames, selectedOperators, searchMode), [operatorNames, searchText, selectedOperators, searchMode])
   const suggestionLabel = (name: string) => operatorTermLabel(addOperatorTerm(selectedOperators, name, searchText, operatorNames, searchMode).find(term => term.name === name)!)
@@ -225,6 +241,7 @@ export default function App() {
   const addOperator = (name: string | undefined, value = searchText) => {
     if (!name || operatorInputError(value, operatorNames)) return
     setSelectedOperators((current) => addOperatorTerm(current, name, value, operatorNames, searchMode))
+    if (catalog?.five_operator_names?.includes(name)) setShowFive(true)
     setSearchText('')
     setAutocompleteOpen(false)
     setHighlightedOption(0)
@@ -261,7 +278,7 @@ export default function App() {
       if (account.price < minimum || account.price > maximum) return false
       if (accountNumberQuery && !account.account_number.includes(accountNumberQuery)) return false
       if (!selectedOperators.length) return true
-      return matchesOperatorTerms(account.operators, selectedOperators, searchMode)
+      return matchesOperatorTerms([...account.operators, ...(account.five_operators ?? [])], selectedOperators, searchMode)
     })
     if (sort === 'legacy') return direction === 'desc' ? filtered : [...filtered].reverse()
     return [...filtered].sort((left, right) => {
@@ -280,6 +297,7 @@ export default function App() {
   }, [page, pageCount])
 
   const reset = () => {
+    setShowFive(false)
     setSearchText('')
     setSelectedOperators([])
     setSearchMode('and')
@@ -335,7 +353,7 @@ export default function App() {
               <input
                 ref={searchRef}
                 value={searchText}
-                placeholder={selectedOperators.length ? '오퍼레이터 또는 계정번호 추가' : '6성 오퍼레이터 또는 계정번호 검색'}
+                placeholder={selectedOperators.length ? '오퍼레이터 또는 계정번호 추가' : '오퍼레이터 또는 계정번호 검색'}
                 onFocus={() => setAutocompleteOpen(true)}
                 onChange={(event) => {
                   const value = event.target.value
@@ -373,10 +391,6 @@ export default function App() {
               </div>
             )}
             </div>
-            <label className="potential-search-toggle">
-              <input type="checkbox" checked={showPotential} onChange={event => { setShowPotential(event.target.checked); setAutocompleteOpen(false) }} />
-              <span>잠재 검색</span>
-            </label>
           </div>
 
           <div className="filter-row">
@@ -393,6 +407,16 @@ export default function App() {
             </button>
             <button className="icon-button" type="button" title="전체 초기화" aria-label="전체 초기화" onClick={reset}><RotateCcw size={18} /></button>
             <button className="icon-button" type="button" title="목록 새로고침" aria-label="목록 새로고침" disabled={loading} onClick={() => void loadCatalog()}><RefreshCw size={18} className={loading ? 'spinning' : ''} /></button>
+            <div className="display-toggles">
+              <label className="potential-search-toggle">
+                <input type="checkbox" checked={showPotential} onChange={event => { setShowPotential(event.target.checked); setAutocompleteOpen(false) }} />
+                <span>잠재 검색</span>
+              </label>
+              <label className="five-star-toggle">
+                <input type="checkbox" checked={showFive} onChange={event => setShowFive(event.target.checked)} />
+                <span>5성 보기</span>
+              </label>
+            </div>
           </div>
         </section>
 
@@ -413,7 +437,7 @@ export default function App() {
               <button className="account-row" type="button" key={account.account_number} onClick={() => setSelectedAccount(account)}>
                 <strong className="account-number">{account.account_number}</strong>
                 <div className="operator-list">
-                  {account.operators.map((operator, index) => <OperatorChip key={`${operator.name}-${index}`} operator={operator} sprite={catalog?.sprite ?? null} />)}
+                  {catalog && <AccountRoster account={account} catalog={catalog} showFive={showFive} />}
                 </div>
                 <div className="price-block">
                   <span>판매가</span>
@@ -440,7 +464,7 @@ export default function App() {
         <a href={IDFARM_URL} target="_blank" rel="noreferrer"><ShoppingBag size={16} /> 아이디팜</a>
       </footer>
 
-      {selectedAccount && <AccountModal account={selectedAccount} sprite={catalog?.sprite ?? null} onClose={() => setSelectedAccount(null)} />}
+      {selectedAccount && catalog && <AccountModal account={selectedAccount} catalog={catalog} showFive={showFive} onClose={() => setSelectedAccount(null)} />}
     </div>
   )
 }
