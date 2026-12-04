@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T05:39:31.171402+00:00",
+  "updated_at": "2026-12-04T07:26:14.697455+00:00",
   "sprite": {
     "columns": 10,
     "rows": 12,
@@ -199783,77 +199783,6 @@
           "name": "내스티",
           "color": "#00aa00",
           "sprite_index": 111
-        }
-      ]
-    },
-    {
-      "account_number": "04335",
-      "price": 33000,
-      "five_operators": [
-        {
-          "name": "진오우S캐터펄트",
-          "sprite_index": 119,
-          "potential": 2
-        },
-        {
-          "name": "그레인버즈",
-          "sprite_index": 88
-        },
-        {
-          "name": "리프레사",
-          "sprite_index": 116,
-          "potential": 2
-        },
-        {
-          "name": "블랙나이트",
-          "sprite_index": 61
-        },
-        {
-          "name": "아르모니",
-          "sprite_index": 74
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "윈드차임스",
-          "sprite_index": 76
-        },
-        {
-          "name": "케언",
-          "sprite_index": 113
-        },
-        {
-          "name": "크랙본",
-          "sprite_index": 118,
-          "potential": 5
-        },
-        {
-          "name": "테크노",
-          "sprite_index": 100
-        }
-      ],
-      "operators": [
-        {
-          "name": "왕",
-          "color": "#e42ce8",
-          "sprite_index": 113
-        },
-        {
-          "name": "켈시에스페란타",
-          "color": "#e42ce8",
-          "sprite_index": 117
-        },
-        {
-          "name": "하루카",
-          "color": "#0000ff",
-          "sprite_index": 106
-        },
-        {
-          "name": "이그제큐터디엑스포에데레",
-          "color": "#00aa00",
-          "sprite_index": 71
         }
       ]
     },
