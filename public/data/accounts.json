@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T09:32:37.176001+00:00",
+  "updated_at": "2026-12-10T02:41:29.416695+00:00",
   "sprite": {
     "columns": 10,
     "rows": 12,
@@ -199369,70 +199369,6 @@
           "name": "쏜즈더로드스타",
           "color": null,
           "sprite_index": 95
-        }
-      ]
-    },
-    {
-      "account_number": "04121",
-      "price": 38000,
-      "five_operators": [
-        {
-          "name": "루실라",
-          "sprite_index": 93
-        },
-        {
-          "name": "베토치키",
-          "sprite_index": 111
-        },
-        {
-          "name": "스푸리아",
-          "sprite_index": 80
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "우쿠시크",
-          "sprite_index": 117
-        },
-        {
-          "name": "케언",
-          "sprite_index": 113
-        },
-        {
-          "name": "크랙본",
-          "sprite_index": 118,
-          "potential": 3
-        },
-        {
-          "name": "타락사쿰",
-          "sprite_index": 115,
-          "potential": 5
-        }
-      ],
-      "operators": [
-        {
-          "name": "염호룡오키드",
-          "color": "#dd0000",
-          "sprite_index": 119,
-          "potential": 3
-        },
-        {
-          "name": "왕",
-          "color": "#e42ce8",
-          "sprite_index": 113
-        },
-        {
-          "name": "클로저",
-          "color": "#0000ff",
-          "sprite_index": 118
-        },
-        {
-          "name": "첸더던스트릭",
-          "color": "#0000ff",
-          "sprite_index": 114,
-          "potential": 2
         }
       ]
     },
