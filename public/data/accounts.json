@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T06:58:18.258606+00:00",
+  "updated_at": "2026-12-14T11:58:17.575835+00:00",
   "sprite": {
     "columns": 10,
     "rows": 12,
@@ -198607,74 +198607,6 @@
           "name": "스테인리스",
           "color": null,
           "sprite_index": 60
-        }
-      ]
-    },
-    {
-      "account_number": "04263",
-      "price": 47500,
-      "five_operators": [
-        {
-          "name": "진오우S캐터펄트",
-          "sprite_index": 119
-        },
-        {
-          "name": "칸타빌레",
-          "sprite_index": 67
-        },
-        {
-          "name": "루나컵",
-          "sprite_index": 72
-        },
-        {
-          "name": "루실라",
-          "sprite_index": 93
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "울페나이트",
-          "sprite_index": 102,
-          "potential": 3
-        },
-        {
-          "name": "타락사쿰",
-          "sprite_index": 115,
-          "potential": 2
-        },
-        {
-          "name": "테크노",
-          "sprite_index": 100
-        }
-      ],
-      "operators": [
-        {
-          "name": "왕",
-          "color": "#e42ce8",
-          "sprite_index": 113
-        },
-        {
-          "name": "켈시에스페란타",
-          "color": "#e42ce8",
-          "sprite_index": 117,
-          "potential": 2
-        },
-        {
-          "name": "클로저",
-          "color": "#0000ff",
-          "sprite_index": 118
-        },
-        {
-          "name": "첸더던스트릭",
-          "color": "#0000ff",
-          "sprite_index": 114
-        },
-        {
-          "name": "내스티",
-          "color": "#00aa00",
-          "sprite_index": 111
         }
       ]
     },
