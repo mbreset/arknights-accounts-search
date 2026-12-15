@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T12:18:23.864945+00:00",
+  "updated_at": "2026-12-15T05:37:01.347721+00:00",
   "sprite": {
     "columns": 10,
     "rows": 12,
@@ -198784,90 +198784,6 @@
           "name": "무에나",
           "color": "#0000ff",
           "sprite_index": 43
-        }
-      ]
-    },
-    {
-      "account_number": "04044",
-      "price": 31000,
-      "five_operators": [
-        {
-          "name": "칸타빌레",
-          "sprite_index": 67
-        },
-        {
-          "name": "루나컵",
-          "sprite_index": 72
-        },
-        {
-          "name": "멜라나이트",
-          "sprite_index": 79
-        },
-        {
-          "name": "샌드레코너",
-          "sprite_index": 94
-        },
-        {
-          "name": "스푸리아",
-          "sprite_index": 80
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "울페나이트",
-          "sprite_index": 102,
-          "potential": 2
-        },
-        {
-          "name": "케언",
-          "sprite_index": 113
-        },
-        {
-          "name": "크랙본",
-          "sprite_index": 118
-        },
-        {
-          "name": "타락사쿰",
-          "sprite_index": 115,
-          "potential": 2
-        },
-        {
-          "name": "파프리카",
-          "sprite_index": 71
-        },
-        {
-          "name": "피구리노",
-          "sprite_index": 99
-        }
-      ],
-      "operators": [
-        {
-          "name": "켈시에스페란타",
-          "color": "#e42ce8",
-          "sprite_index": 117
-        },
-        {
-          "name": "실버애쉬더레인프로스트",
-          "color": "#e42ce8",
-          "sprite_index": 109,
-          "potential": 2
-        },
-        {
-          "name": "첸더던스트릭",
-          "color": "#0000ff",
-          "sprite_index": 114
-        },
-        {
-          "name": "엔텔레키아",
-          "color": null,
-          "sprite_index": 102
-        },
-        {
-          "name": "엑시아",
-          "color": null,
-          "sprite_index": 3
         }
       ]
     },
