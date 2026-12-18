@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T05:37:01.347721+00:00",
+  "updated_at": "2026-12-18T09:04:58.875592+00:00",
   "sprite": {
     "columns": 10,
     "rows": 12,
@@ -198784,63 +198784,6 @@
           "name": "무에나",
           "color": "#0000ff",
           "sprite_index": 43
-        }
-      ]
-    },
-    {
-      "account_number": "04229",
-      "price": 31000,
-      "five_operators": [
-        {
-          "name": "진오우S캐터펄트",
-          "sprite_index": 119
-        },
-        {
-          "name": "그레이스베어러",
-          "sprite_index": 105
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "알라나",
-          "sprite_index": 104
-        },
-        {
-          "name": "크랙본",
-          "sprite_index": 118,
-          "potential": 2
-        },
-        {
-          "name": "파이어휘슬",
-          "sprite_index": 75
-        },
-        {
-          "name": "파프리카",
-          "sprite_index": 71
-        }
-      ],
-      "operators": [
-        {
-          "name": "켈시에스페란타",
-          "color": "#e42ce8",
-          "sprite_index": 117
-        },
-        {
-          "name": "슈",
-          "color": "#e42ce8",
-          "sprite_index": 81
-        },
-        {
-          "name": "첸더던스트릭",
-          "color": "#0000ff",
-          "sprite_index": 114
-        },
-        {
-          "name": "울피아누스",
-          "color": "#0000ff",
-          "sprite_index": 87
         }
       ]
     },
