@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T09:04:58.875592+00:00",
+  "updated_at": "2026-12-18T15:36:41.068005+00:00",
   "sprite": {
     "columns": 10,
     "rows": 12,
@@ -186645,73 +186645,6 @@
           "name": "리",
           "color": null,
           "sprite_index": 8
-        }
-      ]
-    },
-    {
-      "account_number": "04077",
-      "price": 33000,
-      "five_operators": [
-        {
-          "name": "진오우S캐터펄트",
-          "sprite_index": 119
-        },
-        {
-          "name": "그레인버즈",
-          "sprite_index": 88
-        },
-        {
-          "name": "루나컵",
-          "sprite_index": 72
-        },
-        {
-          "name": "멜라나이트",
-          "sprite_index": 79
-        },
-        {
-          "name": "스노우헌터",
-          "sprite_index": 112
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "카제마루",
-          "sprite_index": 63
-        },
-        {
-          "name": "크랙본",
-          "sprite_index": 118,
-          "potential": 5
-        },
-        {
-          "name": "타락사쿰",
-          "sprite_index": 115,
-          "potential": 4
-        }
-      ],
-      "operators": [
-        {
-          "name": "켈시에스페란타",
-          "color": "#e42ce8",
-          "sprite_index": 117,
-          "potential": 3
-        },
-        {
-          "name": "실버애쉬더레인프로스트",
-          "color": "#e42ce8",
-          "sprite_index": 109
-        },
-        {
-          "name": "라플란드더데카덴차",
-          "color": "#e42ce8",
-          "sprite_index": 93
-        },
-        {
-          "name": "아스카론",
-          "color": "#0000ff",
-          "sprite_index": 84
         }
       ]
     },
