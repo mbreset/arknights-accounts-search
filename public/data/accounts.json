@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T15:36:41.068005+00:00",
+  "updated_at": "2026-12-19T03:27:37.125732+00:00",
   "sprite": {
     "columns": 10,
-    "rows": 12,
-    "version": "59baa3ea709b55f1"
+    "rows": 13,
+    "version": "90b2129c99526e92"
   },
   "five_sprite": {
     "columns": 10,
-    "rows": 12,
-    "version": "963e3bd909e80906"
+    "rows": 13,
+    "version": "01b8fd4e40e7ad12"
   },
   "operator_names": [
     "수르트",
@@ -131,7 +131,8 @@
     "지마더레이징타이드",
     "켈시에스페란타",
     "클로저",
-    "염호룡오키드"
+    "염호룡오키드",
+    "아프리사"
   ],
   "accounts": [
     {
