@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T16:09:53.003808+00:00",
+  "updated_at": "2026-12-20T07:16:05.940636+00:00",
   "sprite": {
     "columns": 10,
     "rows": 13,
@@ -198540,76 +198540,6 @@
           "name": "만트라",
           "color": "#00aa00",
           "sprite_index": 108
-        }
-      ]
-    },
-    {
-      "account_number": "04149",
-      "price": 30000,
-      "five_operators": [
-        {
-          "name": "진오우S캐터펄트",
-          "sprite_index": 119
-        },
-        {
-          "name": "그레이스베어러",
-          "sprite_index": 105
-        },
-        {
-          "name": "리프레사",
-          "sprite_index": 116
-        },
-        {
-          "name": "보빙",
-          "sprite_index": 98,
-          "potential": 2
-        },
-        {
-          "name": "산탈라",
-          "sprite_index": 82
-        },
-        {
-          "name": "아미야",
-          "sprite_index": 70
-        },
-        {
-          "name": "우쿠시크",
-          "sprite_index": 117
-        },
-        {
-          "name": "크랙본",
-          "sprite_index": 118
-        },
-        {
-          "name": "키치세이",
-          "sprite_index": 108
-        },
-        {
-          "name": "타락사쿰",
-          "sprite_index": 115,
-          "potential": 4
-        }
-      ],
-      "operators": [
-        {
-          "name": "염호룡오키드",
-          "color": "#dd0000",
-          "sprite_index": 119
-        },
-        {
-          "name": "왕",
-          "color": "#e42ce8",
-          "sprite_index": 113
-        },
-        {
-          "name": "첸더던스트릭",
-          "color": "#0000ff",
-          "sprite_index": 114
-        },
-        {
-          "name": "불피스폴리아",
-          "color": "#00aa00",
-          "sprite_index": 94
         }
       ]
     },
